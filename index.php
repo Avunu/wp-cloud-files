@@ -54,13 +54,20 @@ if (file_exists($wpcfOwnVendor) && wp_is_file_mod_allowed('wp_cloud_files_update
         'wp-cloud-files'
     );
     // Download the built release asset, not GitHub's source tarball (which
-    // lacks vendor/). getVcsApi() is typed as the base Api, and
-    // enableReleaseAssets() only exists on the GitHub/GitLab implementations.
-    // Checking for the method rather than a versioned class name
-    // (v6p0\Vcs\GitHubApi) keeps this working across update-checker releases.
+    // lacks vendor/). The name is anchored so only exactly wp-cloud-files.zip
+    // matches, and REQUIRE_RELEASE_ASSETS stops the checker from falling back
+    // to GitHub's auto-generated source zipball when no asset matches: a
+    // release without the built zip is skipped, never installed from source.
+    // getVcsApi() is typed as the base Api, and enableReleaseAssets() only
+    // exists on the GitHub/GitLab implementations. Checking for the method
+    // rather than a versioned class name (v6p0\Vcs\GitHubApi) keeps this
+    // working across update-checker releases.
     $wpcfVcsApi = $wpcfUpdateChecker->getVcsApi();
     if (method_exists($wpcfVcsApi, 'enableReleaseAssets')) {
-        $wpcfVcsApi->enableReleaseAssets('/wp-cloud-files\.zip$/');
+        $wpcfVcsApi->enableReleaseAssets(
+            '/^wp-cloud-files\.zip$/',
+            $wpcfVcsApi::REQUIRE_RELEASE_ASSETS
+        );
     }
 }
 unset($wpcfOwnVendor);
