@@ -46,6 +46,7 @@ jobs:
     needs: [release, tests]
     if: ${{ needs.release.outputs.release_created }}
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","nixos"]') }}
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -70,11 +71,21 @@ jobs:
         run: nix build .#zip -L
 
       - name: Attach zip to release
+        # A transient API timeout here once left v0.6.0 with no asset. Retry
+        # with a per-attempt timeout so one hung connection cannot stall the job.
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag_name }}
         run: |
-          gh release upload "${{ needs.release.outputs.tag_name }}" \
-            result/wp-cloud-files.zip --clobber
+          for attempt in 1 2 3 4; do
+            if timeout 180 gh release upload "$TAG" result/wp-cloud-files.zip --clobber; then
+              exit 0
+            fi
+            echo "Upload attempt $attempt failed" >&2
+            sleep $((attempt * 15))
+          done
+          echo "Upload failed after 4 attempts" >&2
+          exit 1
 
   # Release Please tags and publishes the GitHub Release before the suite runs,
   # so a failure leaves a Release with no zip attached. Make that loud rather
