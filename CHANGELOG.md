@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.6.1](https://github.com/Avunu/wp-cloud-files/compare/v0.6.0...v0.6.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([cdffae2](https://github.com/Avunu/wp-cloud-files/commit/cdffae2fcd76ce68740df14340aa44793e8baeda))
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([1189b4b](https://github.com/Avunu/wp-cloud-files/commit/1189b4b17d486a1f7ba7d4bc180363a6d9589b55))
+* **deps:** bump aws/aws-sdk-php from 3.404.1 to 3.406.0 ([#114](https://github.com/Avunu/wp-cloud-files/issues/114)) ([dc8493c](https://github.com/Avunu/wp-cloud-files/commit/dc8493c57d0e9f6a6f229e97ff93daacaa5f62a7))
+* **deps:** bump aws/aws-sdk-php from 3.406.0 to 3.407.1 ([#115](https://github.com/Avunu/wp-cloud-files/issues/115)) ([dc078e1](https://github.com/Avunu/wp-cloud-files/commit/dc078e119ecc640569a2a6acade3b80c8cdf587f))
+* **deps:** bump aws/aws-sdk-php from 3.407.1 to 3.407.2 ([#121](https://github.com/Avunu/wp-cloud-files/issues/121)) ([ea2bfdc](https://github.com/Avunu/wp-cloud-files/commit/ea2bfdc92648c78fbb8686884115a07c80ab0a7d))
+* **deps:** bump aws/aws-sdk-php from 3.407.2 to 3.407.3 ([#122](https://github.com/Avunu/wp-cloud-files/issues/122)) ([31a41cb](https://github.com/Avunu/wp-cloud-files/commit/31a41cbcb13ae9d695ec6e1d000dd1eaba0b4632))
+* **deps:** bump aws/aws-sdk-php from 3.407.3 to 3.408.0 ([#125](https://github.com/Avunu/wp-cloud-files/issues/125)) ([03a48b5](https://github.com/Avunu/wp-cloud-files/commit/03a48b52f2bbe63b9902f5a609979ab07e19269b))
+* **deps:** bump aws/aws-sdk-php from 3.408.0 to 3.409.0 ([#126](https://github.com/Avunu/wp-cloud-files/issues/126)) ([3dad97d](https://github.com/Avunu/wp-cloud-files/commit/3dad97d7f8e555f273ae4f17a22c3eb15bc89e2c))
+* **deps:** bump aws/aws-sdk-php from 3.409.0 to 3.409.1 ([#127](https://github.com/Avunu/wp-cloud-files/issues/127)) ([ab8c787](https://github.com/Avunu/wp-cloud-files/commit/ab8c7874d2e0491ed23191ee1517810f660d86da))
+* **deps:** bump aws/aws-sdk-php from 3.409.1 to 3.411.1 ([f6b6c4b](https://github.com/Avunu/wp-cloud-files/commit/f6b6c4b9be742f32d5f8f183c81e5dce661090dd))
+* **deps:** bump aws/aws-sdk-php from 3.409.1 to 3.411.1 ([fef524e](https://github.com/Avunu/wp-cloud-files/commit/fef524e2ac3e2d904b4d9a7a801d2f58b2e50d0e))
+* **deps:** bump brain/monkey in /tests/tools in the test-tools group ([#123](https://github.com/Avunu/wp-cloud-files/issues/123)) ([c841951](https://github.com/Avunu/wp-cloud-files/commit/c84195154418f7cd68e52a52578c0302c189ea38))
+* **deps:** bump mpdf/mpdf from 8.3.1 to 8.3.2 ([#128](https://github.com/Avunu/wp-cloud-files/issues/128)) ([0fe3aee](https://github.com/Avunu/wp-cloud-files/commit/0fe3aeeecfc484bf29e6f4fd7daaee128f96495b))
+* **deps:** bump the nix group across 1 directory with 2 updates ([#124](https://github.com/Avunu/wp-cloud-files/issues/124)) ([797bc30](https://github.com/Avunu/wp-cloud-files/commit/797bc30e607f42433e121fc18357f6f0f7ec1d56))
+* **update:** only install the built wp-cloud-files.zip asset ([493f5b9](https://github.com/Avunu/wp-cloud-files/commit/493f5b914edab3cb84474af58bb95f5e19a4bb2e))
+* **update:** only install the built wp-cloud-files.zip asset ([073e3b8](https://github.com/Avunu/wp-cloud-files/commit/073e3b894965e86fec35af1ae60e529c6e186c20))
+
+
+### Miscellaneous Chores
+
+* pin the docs check to site-docs v0.4.2 ([d79bf89](https://github.com/Avunu/wp-cloud-files/commit/d79bf8957c26134afa7550a125fcd81a5265582f))
+* pin the docs check to site-docs v0.4.2 ([f5b3c24](https://github.com/Avunu/wp-cloud-files/commit/f5b3c2473304924da0bd487df08930df83e5c5c3))
+
 ## [0.6.0](https://github.com/Avunu/wp-cloud-files/compare/v0.5.2...v0.6.0) (2026-11-22)
 
 
