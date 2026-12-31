@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/Avunu/wp-cloud-files/compare/v0.6.1...v0.6.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* accept file names with invisible characters ([#156](https://github.com/Avunu/wp-cloud-files/issues/156)) ([0d812e1](https://github.com/Avunu/wp-cloud-files/commit/0d812e18c749dc388eaf67e6c6f92d41dd2ea3b1))
+
 ## [0.6.1](https://github.com/Avunu/wp-cloud-files/compare/v0.6.0...v0.6.1) (2026-12-10)
 
 
