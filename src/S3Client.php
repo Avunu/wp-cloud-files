@@ -65,7 +65,7 @@ class S3Client
                 $visibility
             );
 
-            $this->filesystem = new Filesystem($adapter);
+            $this->filesystem = new Filesystem($adapter, [], new ObjectKeyNormalizer());
         }
 
         return $this->filesystem;
