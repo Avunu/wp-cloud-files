@@ -26,6 +26,7 @@ class S3Client
     public function getClient(): AwsS3Client
     {
         if ($this->client === null) {
+            SdkLoader::prefer();
             $this->client = new AwsS3Client([
                 'credentials' => [
                     'key'    => Config::string('S3_KEY'),

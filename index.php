@@ -83,6 +83,9 @@ spl_autoload_register(function ($class) {
     }
 });
 
+// A plugin loaded after this one may bundle another version of the AWS SDK.
+add_action('plugins_loaded', ['Avunu\\WPCloudFiles\\SdkLoader', 'prefer'], PHP_INT_MIN);
+
 // Register CLI commands if WP-CLI is available
 if (defined('WP_CLI') && WP_CLI) {
     WP_CLI::add_command('wp-cloud-files', 'Avunu\\WPCloudFiles\\CLI');
