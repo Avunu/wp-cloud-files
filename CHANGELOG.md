@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.4](https://github.com/Avunu/wp-cloud-files/compare/v0.6.3...v0.6.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([#160](https://github.com/Avunu/wp-cloud-files/issues/160)) ([8638636](https://github.com/Avunu/wp-cloud-files/commit/86386364fa9f8dcace2026e03b6b6305fcd64fa1))
+* **deps:** bump composer/installers from 2.3.0 to 2.4.0 ([#141](https://github.com/Avunu/wp-cloud-files/issues/141)) ([b752b93](https://github.com/Avunu/wp-cloud-files/commit/b752b934e661a3a1504cfae216c0206e6cd4d808))
+
 ## [0.6.3](https://github.com/Avunu/wp-cloud-files/compare/v0.6.2...v0.6.3) (2027-01-01)
 
 
