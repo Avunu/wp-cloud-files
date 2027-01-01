@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.3](https://github.com/Avunu/wp-cloud-files/compare/v0.6.2...v0.6.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** require mpdf 8.4, which fixes two remote code execution flaws ([#162](https://github.com/Avunu/wp-cloud-files/issues/162)) ([7fdf733](https://github.com/Avunu/wp-cloud-files/commit/7fdf7333cf7a5056573b260d96cdfcdc686aa18c))
+* keep the AWS SDK in one piece beside a plugin that bundles its own ([#161](https://github.com/Avunu/wp-cloud-files/issues/161)) ([65350f0](https://github.com/Avunu/wp-cloud-files/commit/65350f0050955a8605398bcbdd68a0b48fc4c92e))
+
 ## [0.6.2](https://github.com/Avunu/wp-cloud-files/compare/v0.6.1...v0.6.2) (2026-12-31)
 
 
