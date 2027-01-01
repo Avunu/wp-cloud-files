@@ -18,6 +18,12 @@ final class SdkLoaderTest extends TestCase
     private ?ClassLoader $foreign = null;
     private string $dir = '';
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        self::assertTrue(SdkLoader::locate());
+    }
+
     protected function tearDown(): void
     {
         $this->foreign?->unregister();
@@ -52,7 +58,6 @@ final class SdkLoaderTest extends TestCase
     {
         $class = 'Aws\\S3\\BatchDelete';
         self::assertFalse(class_exists($class, false), 'pick a class nothing has loaded yet');
-        SdkLoader::prefer();
         $this->foreignCopyOf($class);
 
         SdkLoader::prefer();
@@ -62,6 +67,18 @@ final class SdkLoaderTest extends TestCase
             self::sdkDir() . '/BatchDelete.php',
             (new \ReflectionClass($class))->getFileName()
         );
+    }
+
+    public function testAnotherPluginKeepsItsCopyUntilTheBucketIsUsed(): void
+    {
+        $class = 'Aws\\S3\\ObjectCopier';
+        self::assertFalse(class_exists($class, false), 'pick a class nothing has loaded yet');
+        $this->foreignCopyOf($class);
+
+        self::assertTrue(SdkLoader::locate());
+
+        self::assertTrue(class_exists($class));
+        self::assertSame($this->dir . '/Foreign.php', (new \ReflectionClass($class))->getFileName());
     }
 
     public function testOtherLibrariesAreLeftToTheirPlugins(): void

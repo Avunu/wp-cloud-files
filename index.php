@@ -30,7 +30,8 @@ if (file_exists($wpcfOwnVendor)) {
     require_once $wpcfOwnVendor;
 }
 
-if (!class_exists(\Aws\S3\S3Client::class)) {
+require_once __DIR__ . '/src/SdkLoader.php';
+if (!\Avunu\WPCloudFiles\SdkLoader::locate()) {
     add_action('admin_notices', function () {
         echo '<div class="error"><p>';
         echo 'WP Cloud Files plugin requires its Composer dependencies. Install the release zip, which bundles them,'
@@ -82,9 +83,6 @@ spl_autoload_register(function ($class) {
         }
     }
 });
-
-// A plugin loaded after this one may bundle another version of the AWS SDK.
-add_action('plugins_loaded', ['Avunu\\WPCloudFiles\\SdkLoader', 'prefer'], PHP_INT_MIN);
 
 // Register CLI commands if WP-CLI is available
 if (defined('WP_CLI') && WP_CLI) {
