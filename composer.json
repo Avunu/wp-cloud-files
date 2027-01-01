@@ -20,7 +20,7 @@
         "phpoffice/phpspreadsheet": "^3.9",
         "phpoffice/phppresentation": "^1.2",
         "dompdf/dompdf": "^3.1",
-        "mpdf/mpdf": "^8.2",
+        "mpdf/mpdf": "^8.4",
         "yahnis-elsts/plugin-update-checker": "^6.0"
     },
     "license": "GPL-3.0-or-later",
